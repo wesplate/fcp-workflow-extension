@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.14d1">
+    <resources>
+        <format id="r1" name="FFVideoFormat3840x2160p30" frameDuration="100/3000s" width="3840" height="2160" colorSpace="1-1-1 (Rec. 709)"/>
+        <asset id="r2" name="IMG_1685" uid="182800221CA21BF6BCC3A05BA3E1B378" start="0s" duration="589022/600s" hasVideo="1" format="r1" hasAudio="1" videoSources="1" audioSources="1" audioChannels="2" audioRate="44100">
+            <media-rep kind="original-media" sig="182800221CA21BF6BCC3A05BA3E1B378" src="file:///Users/wes/Desktop/Untitled%202.fcpbundle/11-10-25/Original%20Media/IMG_1685.mov">
+                <bookmark>Ym9va9ADAAAAAAUQQAAAALHMBejx0Jpd8t8NqEZ755bOWi4bj+j8+ikxe8BHVcuXAAAAAAAAAAAAAAAAAAAAAIwCAAAEAAAAAwMAAAAYACgFAAAAAQEAAFVzZXJzAAAAAwAAAAEBAAB3ZXMABwAAAAEBAABEZXNrdG9wABQAAAABAQAAVW50aXRsZWQgMi5mY3BidW5kbGUIAAAAAQEAADExLTEwLTI1DgAAAAEBAABPcmlnaW5hbCBNZWRpYQAADAAAAAEBAABJTUdfMTY4NS5tb3YcAAAAAQYAABAAAAAgAAAALAAAADwAAABYAAAAaAAAAIAAAAAIAAAABAMAABA+AAAAAAAACAAAAAQDAAArCwQAAAAAAAgAAAAEAwAA9RIEAAAAAAAIAAAABAMAAMhfY44HAAAACAAAAAQDAADqX2OOBwAAAAgAAAAEAwAAd2FjjgcAAAAIAAAABAMAAIJhY44HAAAAHAAAAAEGAAC4AAAAyAAAANgAAADoAAAA+AAAAAgBAAAYAQAACAAAAAAEAABBxyqEmQAAABgAAAABAgAAAQAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAEFAAAEAAAAAwMAAAgAAAAEAAAAAwMAAAUAAAAIAAAABAMAAAUAAAAAAAAABAAAAAMDAAD1AQAACAAAAAEJAABmaWxlOi8vLwwAAAABAQAATWFjaW50b3NoIEhECAAAAAQDAAAAIEWM0AEAAAgAAAAABAAAQcdWPPWAAAAkAAAAAQEAADQyMzlBQjAxLTYyOTYtNEU5Qy1BMzFFLTg5RkY2MTUyOTZGNxgAAAABAgAAgQAAAAEAAADvEwAAAQAAAAAAAAAAAAAAAQAAAAEBAAAvAAAALwAAAAEBAABOU1VSTEJvb2ttYXJrUXVhcmFudGluZU1vdW50ZWROZXR3b3JrVm9sdW1lc0tleQD8AAAA/v///wEAAAAAAAAAFAAAAAQQAACUAAAAAAAAAAUQAAAoAQAAAAAAABAQAABcAQAAAAAAAEAQAABMAQAAAAAAAFQQAACEAQAAAAAAAFUQAACQAQAAAAAAAFYQAAB8AQAAAAAAAAIgAABIAgAAAAAAAAUgAAC4AQAAAAAAABAgAADIAQAAAAAAABEgAAD8AQAAAAAAABIgAADcAQAAAAAAABMgAADsAQAAAAAAACAgAAAoAgAAAAAAADAgAAB8AQAAAAAAAAHAAACcAQAAAAAAABHAAAAgAAAAAAAAABLAAACsAQAAAAAAABDQAAAEAAAAAAAAAFQCAIB8AQAAAAAAAA==</bookmark>
+            </media-rep>
+            <metadata>
+                <md key="com.apple.proapps.studio.alphaHandling" value="2"/>
+                <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                <md key="com.apple.proapps.studio.rawToLogConversion" value="0"/>
+                <md key="com.apple.proapps.studio.cameraISO" value="0"/>
+                <md key="com.apple.proapps.studio.isoOverride" value="0"/>
+                <md key="com.apple.proapps.studio.exposureOffsetOverride" value="0"/>
+                <md key="com.apple.proapps.studio.cameraColorTemperature" value="0"/>
+                <md key="com.apple.proapps.studio.temperatureOverride" value="0"/>
+            </metadata>
+        </asset>
+        <media id="r3" name="Untitled Multicam Clip" uid="BYLDKNjpRL6ZjpXHOne1BA" modDate="2025-12-30 12:49:41 -0800">
+            <multicam format="r1" tcStart="4439/6s" tcFormat="NDF">
+                <mc-angle name="IMG_1685" angleID="HdF1Vgb1TjSCyoQstmMejg">
+                    <asset-clip ref="r2" offset="0s" name="IMG_1685" start="4439/6s" duration="18080/600s" tcFormat="NDF" audioRole="dialogue">
+                        <metadata>
+                            <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                            <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                            <md key="com.apple.proapps.studio.metadataDeinterlaceType" value="0"/>
+                        </metadata>
+                    </asset-clip>
+                </mc-angle>
+                <metadata>
+                    <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                </metadata>
+            </multicam>
+        </media>
+    </resources>
+    <library location="file:///Users/wes/Desktop/Untitled%202.fcpbundle/">
+        <event name="11-10-25" uid="68D8335C-23E9-4A20-B969-0665EB4E93E7">
+            <project name="Untitled Project" uid="9037ADCE-4607-4374-88B2-45F24879B34E" modDate="2025-12-30 13:16:56 -0800">
+                <sequence format="r1" duration="60700/600s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+                    <spine>
+                        <asset-clip ref="r2" offset="0s" name="IMG_1685" start="1071/5s" duration="60700/600s" tcFormat="NDF" audioRole="dialogue">
+                            <asset-clip ref="r2" lane="1" offset="128520/600s" name="IMG_1685" start="443900/600s" duration="18080/600s" tcFormat="NDF" audioRole="dialogue">
+                                <adjust-transform rotation="-20.3281" scale="0.74 0.74"/>
+                                <metadata>
+                                    <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                                    <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                                    <md key="com.apple.proapps.studio.metadataDeinterlaceType" value="0"/>
+                                </metadata>
+                            </asset-clip>
+                            <mc-clip ref="r3" lane="2" offset="716800/3000s" name="Untitled Multicam Clip" start="2219500/3000s" duration="90400/3000s">
+                                <mc-source angleID="HdF1Vgb1TjSCyoQstmMejg" srcEnable="all"/>
+                            </mc-clip>
+                            <asset-clip ref="r2" lane="1" offset="146600/600s" name="IMG_1685" start="443900/600s" duration="122700/3000s" tcFormat="NDF" audioRole="dialogue">
+                                <adjust-transform rotation="-20.3281" scale="0.74 0.74"/>
+                                <metadata>
+                                    <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                                    <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                                    <md key="com.apple.proapps.studio.metadataDeinterlaceType" value="0"/>
+                                </metadata>
+                            </asset-clip>
+                            <asset-clip ref="r2" lane="1" offset="171140/600s" name="IMG_1685" start="443900/600s" duration="18080/600s" tcFormat="NDF" audioRole="dialogue">
+                                <adjust-transform rotation="-20.3281" scale="0.74 0.74"/>
+                                <metadata>
+                                    <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                                    <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                                    <md key="com.apple.proapps.studio.metadataDeinterlaceType" value="0"/>
+                                </metadata>
+                            </asset-clip>
+                            <metadata>
+                                <md key="com.apple.proapps.studio.metadataFieldDominanceOverride" value="1"/>
+                                <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                                <md key="com.apple.proapps.studio.metadataDeinterlaceType" value="0"/>
+                            </metadata>
+                        </asset-clip>
+                    </spine>
+                    <metadata>
+                        <md key="com.apple.proapps.studio.metadataAnamorphicType" value="0"/>
+                    </metadata>
+                </sequence>
+            </project>
+        </event>
+        <smart-collection name="Projects" match="all">
+            <match-clip rule="is" type="project"/>
+        </smart-collection>
+        <smart-collection name="All Video" match="any">
+            <match-media rule="is" type="videoOnly"/>
+            <match-media rule="is" type="videoWithAudio"/>
+        </smart-collection>
+        <smart-collection name="Audio Only" match="all">
+            <match-media rule="is" type="audioOnly"/>
+        </smart-collection>
+        <smart-collection name="Stills" match="all">
+            <match-media rule="is" type="stills"/>
+        </smart-collection>
+        <smart-collection name="Favorites" match="all">
+            <match-ratings value="favorites"/>
+        </smart-collection>
+        <smart-collection name="Missing Analysis" match="all">
+            <match-analysis-type rule="isMissing" value="any"/>
+        </smart-collection>
+    </library>
+</fcpxml>
