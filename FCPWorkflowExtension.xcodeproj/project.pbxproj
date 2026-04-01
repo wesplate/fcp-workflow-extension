@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		712E5D5208E540869850F575 /* FCPExtensionKit in Frameworks */ = {isa = PBXBuildFile; productRef = C17985968829406DB2C64F40 /* FCPExtensionKit */; };
+		2901D613ADF64C328F7F9434 /* FCPExtensionKit in Frameworks */ = {isa = PBXBuildFile; productRef = B6F4B03ABE4B4999829B3465 /* FCPExtensionKit */; };
 		DE69180D2F042591001E205C /* WorkflowExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE6918002F042591001E205C /* WorkflowExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DEAC2CF12F0D00000085E738 /* Icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DEAC2CF02F0D00000085E738 /* Icon.icon */; };
-		DEAC2CE72F0C6FA80085E738 /* FCPXMLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE42F0C6F950085E738 /* FCPXMLHandler.swift */; };
 		DEAC2CE82F0C6FA80085E738 /* WorkflowMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE22F0C6F950085E738 /* WorkflowMainView.swift */; };
 		DEAC2CE92F0C6FA80085E738 /* FCPXMLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE02F0C6F950085E738 /* FCPXMLService.swift */; };
 		DEAC2CEA2F0C6FA80085E738 /* FCPXMLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE02F0C6F950085E738 /* FCPXMLService.swift */; };
 		DEAC2CEB2F0C6FA80085E738 /* WorkflowMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE22F0C6F950085E738 /* WorkflowMainView.swift */; };
-		DEAC2CEC2F0C6FA80085E738 /* FCPXMLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAC2CE42F0C6F950085E738 /* FCPXMLHandler.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,7 +46,6 @@
 		DEAC2CF02F0D00000085E738 /* Icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Icon.icon; sourceTree = "<group>"; };
 		DEAC2CE02F0C6F950085E738 /* FCPXMLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FCPXMLService.swift; sourceTree = "<group>"; };
 		DEAC2CE22F0C6F950085E738 /* WorkflowMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowMainView.swift; sourceTree = "<group>"; };
-		DEAC2CE42F0C6F950085E738 /* FCPXMLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FCPXMLHandler.swift; sourceTree = "<group>"; };
 		DEB868572F0423200047FAFB /* FCPWorkflowExtension.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FCPWorkflowExtension.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -81,6 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				712E5D5208E540869850F575 /* FCPExtensionKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,6 +88,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2901D613ADF64C328F7F9434 /* FCPExtensionKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,20 +111,11 @@
 			path = UI;
 			sourceTree = "<group>";
 		};
-		DEAC2CE52F0C6F950085E738 /* Utilities */ = {
-			isa = PBXGroup;
-			children = (
-				DEAC2CE42F0C6F950085E738 /* FCPXMLHandler.swift */,
-			);
-			path = Utilities;
-			sourceTree = "<group>";
-		};
 		DEAC2CE62F0C6F950085E738 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
 				DEAC2CE12F0C6F950085E738 /* Services */,
 				DEAC2CE32F0C6F950085E738 /* UI */,
-				DEAC2CE52F0C6F950085E738 /* Utilities */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -168,6 +160,7 @@
 			);
 			name = WorkflowExtension;
 			packageProductDependencies = (
+				C17985968829406DB2C64F40 /* FCPExtensionKit */,
 			);
 			productName = WorkflowExtension;
 			productReference = DE6918002F042591001E205C /* WorkflowExtension.appex */;
@@ -192,6 +185,7 @@
 			);
 			name = FCPWorkflowExtension;
 			packageProductDependencies = (
+				B6F4B03ABE4B4999829B3465 /* FCPExtensionKit */,
 			);
 			productName = FCPWorkflowExtension;
 			productReference = DEB868572F0423200047FAFB /* FCPWorkflowExtension.app */;
@@ -228,6 +222,9 @@
 			productRefGroup = DEB868582F0423200047FAFB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				0F90A698CFE7424993A6A44E /* XCLocalSwiftPackageReference "../Packages/FCPExtensionKit" */,
+			);
 			targets = (
 				DEB868562F0423200047FAFB /* FCPWorkflowExtension */,
 				DE6917FF2F042591001E205C /* WorkflowExtension */,
@@ -260,7 +257,6 @@
 			files = (
 				DEAC2CEA2F0C6FA80085E738 /* FCPXMLService.swift in Sources */,
 				DEAC2CEB2F0C6FA80085E738 /* WorkflowMainView.swift in Sources */,
-				DEAC2CEC2F0C6FA80085E738 /* FCPXMLHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -268,7 +264,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DEAC2CE72F0C6FA80085E738 /* FCPXMLHandler.swift in Sources */,
 				DEAC2CE82F0C6FA80085E738 /* WorkflowMainView.swift in Sources */,
 				DEAC2CE92F0C6FA80085E738 /* FCPXMLService.swift in Sources */,
 			);
@@ -628,6 +623,16 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0F90A698CFE7424993A6A44E /* XCLocalSwiftPackageReference "../Packages/FCPExtensionKit" */ = {isa = XCLocalSwiftPackageReference; relativePath = "../Packages/FCPExtensionKit"; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C17985968829406DB2C64F40 /* FCPExtensionKit */ = {isa = XCSwiftPackageProductDependency; package = 0F90A698CFE7424993A6A44E /* XCLocalSwiftPackageReference "../Packages/FCPExtensionKit" */; productName = FCPExtensionKit; };
+		B6F4B03ABE4B4999829B3465 /* FCPExtensionKit */ = {isa = XCSwiftPackageProductDependency; package = 0F90A698CFE7424993A6A44E /* XCLocalSwiftPackageReference "../Packages/FCPExtensionKit" */; productName = FCPExtensionKit; };
+/* End XCSwiftPackageProductDependency section */
+
 	};
 	rootObject = DEB8684F2F0423200047FAFB /* Project object */;
 }

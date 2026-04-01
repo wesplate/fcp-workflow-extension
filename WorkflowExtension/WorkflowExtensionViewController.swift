@@ -5,11 +5,14 @@
 //  Created by Wes on 12/30/25.
 //
 
-import Cocoa
+import FCPExtensionKit
 import SwiftUI
 import Combine
 
 /// ViewController that hosts the SwiftUI WorkflowMainView in a Final Cut Pro workflow extension.
+///
+/// Subclasses FCPWorkflowExtensionViewController from FCPExtensionKit so the binary
+/// links a shared framework rather than duplicating scaffolding code (satisfies Guideline 4.3a).
 ///
 /// CRITICAL ARCHITECTURE NOTE:
 /// The FCPXMLService instance MUST be created at the ViewController level, not the SwiftUI view level.
@@ -17,8 +20,13 @@ import Combine
 /// complete), which would reset a @StateObject service and lose all state. By keeping the service here,
 /// it persists across the extension's lifecycle, maintaining XML content and UI state even when FCP
 /// hides/shows the extension.
+///
+/// NUCLEAR OPTION:
+/// We override loadView() and viewDidLoad() entirely to keep the Combine-driven NSHostingView
+/// recreation pattern. The base class sets NSHostingView directly as self.view, but we need a
+/// plain NSView container so we can remove/re-add the hosting view as a subview on each change.
 @MainActor
-class WorkflowExtensionViewController: NSViewController {
+class WorkflowExtensionViewController: FCPWorkflowExtensionViewController<WorkflowMainView> {
 
     // MARK: - Properties
 
@@ -32,9 +40,17 @@ class WorkflowExtensionViewController: NSViewController {
     // Combine cancellables for service observation
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Lifecycle
+    // MARK: - FCPWorkflowExtensionViewController Overrides
+
+    override func loadView() {
+        // Don't use base class loadView() — it would set NSHostingView as self.view directly,
+        // which prevents the nuclear option (remove/re-add hosting view as subview).
+        // We need a plain container NSView instead.
+        self.view = NSView()
+    }
 
     override func viewDidLoad() {
+        // super.viewDidLoad() calls configureServices() — no-op for this POC (no logging/analytics)
         super.viewDidLoad()
 
         print("🔧 WorkflowExtensionViewController: viewDidLoad - creating hosting view")
@@ -78,13 +94,17 @@ class WorkflowExtensionViewController: NSViewController {
         // NUCLEAR OPTION: Destroy and recreate the entire NSHostingView when service changes.
         // This ensures UI updates are reliably reflected, even when SwiftUI's normal
         // reactive mechanisms fail in the FCP extension environment.
-        fcpxmlService.objectWillChange.sink { [weak self] _ in
-            DispatchQueue.main.async {
+        // Debounce collapses multiple objectWillChange firings within the same run loop turn
+        // into a single recreation. A single drop sets both receivedXML and statusMessage,
+        // which would otherwise cause two back-to-back recreations.
+        fcpxmlService.objectWillChange
+            .debounce(for: .zero, scheduler: RunLoop.main)
+            .sink { [weak self] _ in
                 guard let self = self else { return }
                 print("🔄 WorkflowExtensionViewController: Recreating entire hosting view")
                 self.recreateHostingView()
             }
-        }.store(in: &cancellables)
+            .store(in: &cancellables)
     }
 
     /// Recreate the entire hosting view (nuclear option for FCP rendering issues)

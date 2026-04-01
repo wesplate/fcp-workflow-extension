@@ -15,10 +15,10 @@
 //  the extension's entire lifecycle.
 //
 
+import FCPExtensionKit
 import Foundation
 import SwiftUI
 import Combine
-import UniformTypeIdentifiers
 
 /// Service for managing FCPXML operations and state.
 /// Marked with @MainActor to ensure all UI updates happen on the main thread.
@@ -54,57 +54,21 @@ class FCPXMLService: ObservableObject {
         self.statusMessage = "Loaded FCPXML from \(url.lastPathComponent)"
     }
 
-    /// Handle dropped items from drag-and-drop operation
+    /// Handle dropped items from drag-and-drop operation.
+    ///
+    /// Delegates to FCPXMLDropHandler which handles both the Finder drag (file URL)
+    /// and FCP browser drag (raw XML) branches, eliminating duplicated boilerplate.
+    ///
     /// - Parameter providers: Array of NSItemProviders from the drop
-    /// - Returns: True if the drop was accepted and processed
-    func handleDrop(providers: [NSItemProvider]) async -> Bool {
-        guard let provider = providers.first else { return false }
-
-        // Try to load as file URL first
-        if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
-            do {
-                if let data = try await provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier) as? Data,
-                   let url = URL(dataRepresentation: data, relativeTo: nil) {
-                    try await loadXMLFromURL(url)
-                    return true
-                }
-            } catch {
-                print("Error loading file URL: \(error)")
-                await MainActor.run {
-                    self.statusMessage = "Error loading file: \(error.localizedDescription)"
-                }
-            }
+    /// - Returns: True always — actual result delivered asynchronously via callback
+    func handleDrop(providers: [NSItemProvider]) -> Bool {
+        FCPXMLDropHandler.loadFCPXML(from: providers) { [weak self] xmlString in
+            self?.receivedXML = xmlString
+            self?.statusMessage = "Loaded FCPXML from drag-and-drop"
+        } onError: { [weak self] error in
+            self?.statusMessage = "Error: \(error.localizedDescription)"
         }
-
-        // Try to load as direct XML data
-        if provider.hasItemConformingToTypeIdentifier(UTType.xml.identifier) {
-            do {
-                let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
-                    provider.loadDataRepresentation(forTypeIdentifier: UTType.xml.identifier) { data, error in
-                        if let error = error {
-                            continuation.resume(throwing: error)
-                        } else if let data = data {
-                            continuation.resume(returning: data)
-                        } else {
-                            continuation.resume(throwing: NSError(domain: "FCPXMLService", code: -1, userInfo: [NSLocalizedDescriptionKey: "No data returned"]))
-                        }
-                    }
-                }
-
-                if let xmlString = String(data: data, encoding: .utf8) {
-                    self.receivedXML = xmlString
-                    self.statusMessage = "Loaded FCPXML from drag-and-drop"
-                    return true
-                }
-            } catch {
-                print("Error loading XML data: \(error)")
-                await MainActor.run {
-                    self.statusMessage = "Error loading XML: \(error.localizedDescription)"
-                }
-            }
-        }
-
-        return false
+        return true
     }
 
     /// Generate modified FCPXML for export (adds timestamp to project name)
@@ -143,13 +107,6 @@ class FCPXMLService: ObservableObject {
     }
 
     // MARK: - Private Methods
-
-    /// Load XML from a URL (async version for use in async contexts)
-    private func loadXMLFromURL(_ url: URL) async throws {
-        let xmlString = try String(contentsOf: url, encoding: .utf8)
-        self.receivedXML = xmlString
-        self.statusMessage = "Loaded FCPXML from \(url.lastPathComponent)"
-    }
 
     /// Add timestamp to the project name in FCPXML
     /// - Parameter xml: Original XML string

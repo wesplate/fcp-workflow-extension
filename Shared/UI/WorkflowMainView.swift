@@ -80,7 +80,7 @@ struct WorkflowMainView: View {
             handleFileSelectedNotification(notification)
         }
         .onReceive(NotificationCenter.default.publisher(for: .saveFCPXMLRequested)) { _ in
-            handleSaveRequest()
+            handleSaveFile()
         }
     }
 
@@ -120,10 +120,7 @@ struct WorkflowMainView: View {
             )
             .frame(height: 150)
             .onDrop(of: [.fileURL, .xml], isTargeted: $service.isDragOver) { providers in
-                Task {
-                    return await service.handleDrop(providers: providers)
-                }
-                return true
+                service.handleDrop(providers: providers)
             }
     }
 
@@ -208,10 +205,6 @@ struct WorkflowMainView: View {
         }
     }
 
-    /// Handle save request notification from menu command
-    private func handleSaveRequest() {
-        handleSaveFile()
-    }
 }
 
 // MARK: - Notification Names
